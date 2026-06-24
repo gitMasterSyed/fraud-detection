@@ -1,0 +1,38 @@
+schema: '2.0'
+stages:
+  process_data:
+    cmd: python src/data/process_data.py
+    deps:
+    - path: data/raw/transactions.csv
+      hash: md5
+      md5: c4dd797a1451653b3cb76a8bb7b2b4d9
+      size: 379
+    - path: src/data/process_data.py
+      hash: md5
+      md5: 20dd83528aa4f1c811acc1999f29b6e0
+      size: 220
+    outs:
+    - path: data/processed/clean_transactions.csv
+      hash: md5
+      md5: 28d3a228879683fe66e456ee452bf87c
+      size: 371
+  split_data:
+    cmd: python src/data/split_data.py
+    deps:
+    - path: data/processed/clean_transactions.csv
+      hash: md5
+      md5: 28d3a228879683fe66e456ee452bf87c
+      size: 371
+    - path: src/data/split_data.py
+      hash: md5
+      md5: a8a5e02e0ea8627d58fa9454aa11e2e6
+      size: 304
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: bc87a8257ee332923e51f36f28caef13
+      size: 118
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 4820ceea53a1d20c0ad012736842898b
+      size: 302
